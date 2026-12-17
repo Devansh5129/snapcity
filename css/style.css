@@ -3539,7 +3539,6 @@ button {
     font-size: 13px;
     line-height: 1.6;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
 }
 
 .place-card-bottom {
@@ -5772,6 +5771,266 @@ html.dark-theme .auth-theme-toggle:hover {
     .ai-voice-controls select,
     .ai-voice-button {
         width: 100%;
+    }
+
+}
+
+/* ==========================================
+   SNAPCITY AI - HOMEPAGE PREVIEW CARD
+========================================== */
+
+.ai-promo-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.ai-preview-card {
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    box-shadow: 0 22px 60px rgba(37, 99, 235, 0.12);
+    transform: rotate(1deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ai-preview-card:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow: 0 28px 65px rgba(37, 99, 235, 0.17);
+}
+
+
+/* HEADER */
+
+.ai-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 22px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.ai-preview-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-preview-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #2563eb, #6366f1);
+    color: #ffffff;
+    font-size: 25px;
+}
+
+.ai-preview-brand h3 {
+    margin: 0 0 4px;
+    color: #0f172a;
+    font-size: 17px;
+}
+
+.ai-preview-brand p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.ai-preview-badge {
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+
+
+/* CARD BODY */
+
+.ai-preview-body {
+    padding: 25px 23px;
+}
+
+.ai-preview-label {
+    margin: 0 0 12px;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.ai-preview-request {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+}
+
+.ai-preview-request > span {
+    font-size: 19px;
+}
+
+.ai-preview-request p {
+    margin: 0;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+
+/* DIVIDER */
+
+.ai-preview-divider {
+    height: 1px;
+    margin: 23px 0;
+    background: #edf2f7;
+}
+
+
+/* UNDERSTANDING SECTION */
+
+.ai-preview-result-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.ai-preview-check {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.ai-preview-result-heading h4 {
+    margin: 0 0 5px;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.ai-preview-result-heading p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+/* SEARCH TAGS */
+
+.ai-preview-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.ai-preview-tags span {
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* LANGUAGE */
+
+.ai-preview-language {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 23px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* FOOTER */
+
+.ai-preview-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 17px 22px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.ai-preview-footer > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.ai-preview-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+.ai-preview-footer a {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ai-preview-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .ai-preview-card {
+        transform: none;
+    }
+
+    .ai-preview-header {
+        padding: 17px;
+    }
+
+    .ai-preview-body {
+        padding: 20px 17px;
+    }
+
+    .ai-preview-footer {
+        padding: 15px 17px;
+    }
+
+    .ai-preview-badge {
+        font-size: 9px;
     }
 
 }
