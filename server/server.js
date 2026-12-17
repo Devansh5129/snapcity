@@ -1,126 +1,62 @@
+
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
-const helmet = require("helmet");
-const rateLimit = require("express-rate-limit");
 
 require("dotenv").config();
 
-const app = express();
-
-app.set("trust proxy", 1);
-// ==========================================
-// ENVIRONMENT VALIDATION
-// ==========================================
-
-if (!process.env.MONGO_URI) {
-
-    console.error(
-        "ERROR: MONGO_URI is missing from .env"
-    );
-
-    process.exit(1);
-}
-
-if (!process.env.JWT_SECRET) {
-
-    console.error(
-        "ERROR: JWT_SECRET is missing from .env"
-    );
-
-    process.exit(1);
-}
-
-
+// Import routes
 const placeRoutes = require("./routes/placeRoutes");
 const authRoutes = require("./routes/authRoutes");
+const aiRoutes = require("./routes/aiRoutes");
 
-
-
-// ==========================================
-// SECURITY
-// ==========================================
-
-app.use(helmet());
+const app = express();
 
 
 // ==========================================
-// CORS
+// CORS CONFIGURATION
 // ==========================================
-
-// Development:
-// Allowing localhost makes local frontend development
-// work normally.
-//
-// Later, when SnapCity is deployed, we will replace
-// this with the real frontend URL.
 
 const allowedOrigins = [
-    "http://localhost:5500",
-    "http://127.0.0.1:5500",
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "https://snapcity-lx28.onrender.com"
-];
+    process.env.FRONTEND_URL
+].filter(Boolean);
 
-app.use(
-    cors({
-        origin: function (origin, callback) {
+app.use(cors({
 
-            // Allow requests such as Postman/cURL that
-            // don't send an Origin header.
-            if (!origin) {
-                return callback(null, true);
-            }
+    origin: (origin, callback) => {
 
-            if (allowedOrigins.includes(origin)) {
-                return callback(null, true);
-            }
+        const isLocalDevelopment =
+            origin &&
+            /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin);
 
-            return callback(
-                new Error("CORS policy blocked this origin")
-            );
+        if (
+            !origin ||
+            isLocalDevelopment ||
+            allowedOrigins.includes(origin)
+        ) {
+            return callback(null, true);
         }
-    })
-);
+
+        return callback(
+            new Error("Origin not allowed by CORS")
+        );
+
+    }
+
+}));
 
 
 // ==========================================
-// REQUEST BODY LIMIT
+// MIDDLEWARE
 // ==========================================
 
-app.use(
-    express.json({
-        limit: "100kb"
-    })
-);
+app.use(express.json({
+    limit: "1mb"
+}));
 
 
 // ==========================================
-// GENERAL RATE LIMIT
-// ==========================================
-
-const generalLimiter =
-    rateLimit({
-        windowMs: 15 * 60 * 1000,
-
-        max: 300,
-
-        standardHeaders: true,
-
-        legacyHeaders: false,
-
-        message: {
-            message:
-                "Too many requests. Please try again later."
-        }
-    });
-
-app.use(generalLimiter);
-
-
-// ==========================================
-// BASIC API CHECK
+// HEALTH CHECK
 // ==========================================
 
 app.get("/", (req, res) => {
@@ -131,97 +67,77 @@ app.get("/", (req, res) => {
 
 });
 
+app.get("/health", (req, res) => {
+
+    const databaseConnected =
+        mongoose.connection.readyState === 1;
+
+    res.status(databaseConnected ? 200 : 503).json({
+
+        success: databaseConnected,
+
+        server: "running",
+
+        database: databaseConnected
+            ? "connected"
+            : "disconnected"
+
+    });
+
+});
+
 
 // ==========================================
 // API ROUTES
 // ==========================================
 
-app.use(
-    "/api/places",
-    placeRoutes
-);
+app.use("/api/places", placeRoutes);
 
-app.use(
-    "/api/auth",
-    authRoutes
-);
+app.use("/api/auth", authRoutes);
+
+app.use("/api/ai", aiRoutes);
 
 
 // ==========================================
-// GLOBAL ERROR HANDLER
+// SERVER STARTUP
 // ==========================================
-
-app.use(
-    function (error, req, res, next) {
-
-        console.error(
-            "Server error:",
-            error.message
-        );
-
-        if (
-            error.message ===
-            "CORS policy blocked this origin"
-        ) {
-
-            return res.status(403).json({
-                message:
-                    "Request blocked by CORS policy"
-            });
-        }
-
-        return res.status(500).json({
-            message:
-                "Internal server error"
-        });
-
-    }
-);
-
-
-// ==========================================
-// MONGODB CONNECTION
-// ==========================================
-
-// ==========================================
-// MONGODB + SERVER STARTUP
-// ==========================================
-
 
 const PORT = process.env.PORT || 5000;
 
+async function startServer() {
 
-mongoose.connect(
-    process.env.MONGO_URI
-)
-.then(function () {
+    try {
 
-    console.log(
-        "MongoDB connected successfully"
-    );
+        if (!process.env.MONGO_URI) {
+            throw new Error("MONGO_URI is missing.");
+        }
 
-    app.listen(
-        PORT,
-        function () {
+        await mongoose.connect(
+            process.env.MONGO_URI
+        );
+
+        console.log("MongoDB connected successfully");
+
+
+        app.listen(PORT, "0.0.0.0", () => {
 
             console.log(
-                `SnapCity server running on http://localhost:${PORT}`
+                `SnapCity server running on port ${PORT}`
             );
 
-        }
-    );
+        });
 
-})
-.catch(function (error) {
+    } catch (error) {
 
-    console.error(
-        "MongoDB connection failed."
-    );
+        console.error(
+            "SnapCity startup failed:",
+            error.message
+        );
 
-    console.error(
-        error.message
-    );
+        process.exit(1);
 
-    process.exit(1);
+    }
 
-});
+}
+
+startServer();

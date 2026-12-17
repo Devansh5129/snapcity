@@ -61,8 +61,6 @@ const registerUser = async (req, res) => {
                     "Name is too long"
             });
         }
-
-
         // --------------------------------------
         // EMAIL VALIDATION
         // --------------------------------------
