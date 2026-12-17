@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Find places in your city using the multilingual SnapCity AI Assistant."
+    >
+
+    <title>SnapCity AI Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+        <div class="container navbar-content">
+
+            <a href="index.html" class="logo">
+                Snap<span>City</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="ai.html">AI Assistant</a>
+            </nav>
+
+            <a href="index.html" class="nav-button">
+                Explore City
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- AI HERO -->
+
+    <section class="ai-hero">
+
+        <div class="container">
+
+            <div class="ai-label">
+                ✨ SMART CITY DISCOVERY
+            </div>
+
+            <h1>
+                Your city.
+                <span>Your needs.</span>
+                <br>
+                Powered by AI.
+            </h1>
+
+            <p>
+                Tell SnapCity what you are looking for.
+                Search in English, Hindi or Hinglish.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI ASSISTANT -->
+
+    <main class="ai-section">
+
+        <div class="container">
+
+            <div class="ai-layout">
+
+                <!-- CHAT -->
+
+                <section class="ai-chat-card">
+
+                    <div class="ai-chat-header">
+
+                        <div class="ai-avatar">
+                            ✨
+                        </div>
+
+                        <div>
+                            <h2>SnapCity Assistant</h2>
+                            <p>Your multilingual city guide</p>
+                        </div>
+
+                        <span class="ai-online">
+                            Online
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="aiMessages"
+                        class="ai-messages"
+                        aria-live="polite"
+                    >
+
+                        <div class="ai-message assistant">
+                            <strong>Hello! 👋</strong>
+
+                            <p>
+                                Welcome to SnapCity. Tell me what
+                                you need, and I'll find matching
+                                places in your city.
+                            </p>
+
+                            <p>
+                                You can speak to me in English,
+                                हिंदी or Hinglish.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="aiSearchForm" class="ai-form">
+
+                        <textarea
+                            id="aiInput"
+                            maxlength="500"
+                            rows="3"
+                            placeholder="Example: Indore mein Vijay Nagar ke paas 7000 ke andar hostel chahiye..."
+                            required
+                        ></textarea>
+
+                     <div class="ai-input-footer">
+
+    <div class="ai-voice-controls">
+
+        <select id="voiceLanguage" aria-label="Voice language">
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="en-IN">Hinglish (best effort)</option>
+        </select>
+
+        <button
+            type="button"
+            id="voiceButton"
+            class="ai-voice-button"
+        >
+            🎙 Start Voice Search
+        </button>
+
+    </div>
+
+    <button
+        type="submit"
+        id="aiSubmitButton"
+    >
+        Search with AI →
+    </button>
+
+</div>
+
+<p
+    id="voiceStatus"
+    class="voice-status"
+    aria-live="polite"
+>
+    Select a language and use the microphone to speak.
+</p>
+
+<p class="voice-privacy-note">
+    Speech recognition availability and processing depend on your browser.
+</p>
+                    </form>
+
+                </section>
+
+
+                <!-- SUGGESTIONS -->
+
+                <aside class="ai-suggestions">
+
+                    <h3>Try asking</h3>
+
+                    <p>
+                        Choose an example to get started.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="ai-prompt"
+                        data-prompt="Find a hostel in Indore near Vijay Nagar under 7000"
+                    >
+                        🏠 Hostel under ₹7,000
+                    </button>
+
+                    <button
+                        type="button"
+                        class="ai-prompt"
+                        data-prompt="इंदौर में 3000 रुपये तक अच्छा मेस ढूंढो"
+                    >
+                        🍱 Budget mess in Indore
+                    </button>
+
+                    <button
+                        type="button"
+                        class="ai-prompt"
+                        data-prompt="Find hospitals in Bhopal"
+                    >
+                        🏥 Hospitals in Bhopal
+                    </button>
+
+                    <button
+                        type="button"
+                        class="ai-prompt"
+                        data-prompt="Indore mein achhe restaurants batao"
+                    >
+                        🍽 Restaurants in Indore
+                    </button>
+
+                    <div class="ai-suggestion-note">
+                        <strong>💡 Tip</strong>
+                        <p>
+                            Mention your city, preferred place
+                            and budget to get more relevant results.
+                        </p>
+                    </div>
+
+                </aside>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <section
+                id="aiResults"
+                class="ai-results"
+                aria-live="polite"
+            ></section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <div>
+                <h3>Snap<span>City</span></h3>
+                <p>Your new city, simplified.</p>
+            </div>
+
+            <p>
+                © 2026 SnapCity. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/ai.js"></script>
+
+</body>
+</html>
